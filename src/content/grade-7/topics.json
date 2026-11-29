@@ -127,9 +127,9 @@
         {
           "id": "g7-algebrai-kifejezesek-02",
           "file": "02-tiz-hatvanyai",
-          "title": "A tízes egység egész kitevőjű hatványa",
-          "status": "todo",
-          "scope": "10ⁿ for integer n: 10⁰ = 1, 10⁻ⁿ = 1/10ⁿ = 0,0…01; writing very large/small numbers as a·10ⁿ (1 ≤ a < 10) with physics examples; expanded decimal form as a sum of multiples of powers of ten; products/quotients of powers of ten. Exercises: convert decimal ↔ a·10ⁿ (exponent/decimal input), compare magnitudes (MC), T/F."
+          "title": "Egész kitevőjű hatványok",
+          "status": "draft",
+          "scope": "Integer exponents for every base (teacher's request): a⁰ = 1, a⁻ⁿ = 1/aⁿ (a ≠ 0) with whole, negative, fraction ((a/b)⁻ⁿ = (b/a)ⁿ) and square-root bases (rationalised answers); the power rules with integer exponents; powers of ten and the normal form a·10ⁿ (1 ≤ a < 10), products and quotients of normal forms. Exercises: evaluate (fraction/root input), resulting exponent (integer, may be negative), MC typical mistakes (2⁻³ = −8), normal form fields a and n."
         },
         {
           "id": "g7-algebrai-kifejezesek-03",
