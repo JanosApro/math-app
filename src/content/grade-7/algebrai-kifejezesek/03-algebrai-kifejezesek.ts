@@ -14,9 +14,9 @@ import { poly, polyStr, polyTex, type Poly } from '../../shared/poly';
 
 /** "-mal / -mel" after 1–12, with the consonant doubling: 3-mal, 5-tel, 10-zel. */
 const WITH: Record<number, string> = { 1: '1-gyel', 2: '2-vel', 3: '3-mal', 4: '4-gyel', 5: '5-tel', 6: '6-tal', 7: '7-tel', 8: '8-cal', 9: '9-cel', 10: '10-zel', 11: '11-gyel', 12: '12-vel' };
-/** "3-szorosa", "4-szerese", "5-szöröse" */
-const times = (k: number) => `${k}-${suffix(k, 'szorosa', 'szerese', 'szöröse')}`;
-const timesAt = (k: number) => `${k}-${suffix(k, 'szorosánál', 'szeresénél', 'szörösénél')}`;
+/** "3-szorosa", "4-szerese", "5-szöröse"; 2 is read "két" here: 2-szerese */
+const times = (k: number) => `${k}-${k === 2 ? 'szerese' : suffix(k, 'szorosa', 'szerese', 'szöröse')}`;
+const timesAt = (k: number) => `${k}-${k === 2 ? 'szeresénél' : suffix(k, 'szorosánál', 'szeresénél', 'szörösénél')}`;
 
 /** A value in parentheses when negative or a fraction: (−3), (\frac{1}{2}). */
 function valTex(n: number, d = 1): string {
