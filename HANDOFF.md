@@ -86,7 +86,7 @@ until a Supabase project is configured; the math app works unchanged without it.
   SQL/RLS tests (needs a local Supabase stack).
 
 ## Second-semester lessons — 2026-11-29 (Claude Code)
-16 lessons written as `draft` (teacher review pending), each with 0 errors / 0 warnings and the
+16 lessons, approved by the teacher and set to `done` (2026-11-29), each with 0 errors / 0 warnings and the
 `npm run samples` math checked by hand:
 - grade 5: `g5-termeszetes-szamok-2-02` divisibility rules by 2, 3, 4, 5, 6, 8, 9 (the teacher
   wanted only this one from that topic);
