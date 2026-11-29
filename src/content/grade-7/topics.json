@@ -170,7 +170,7 @@
           "id": "g7-algebrai-kifejezesek-08",
           "file": "08-tenyezore-bontas",
           "title": "Polinomok tényezőre bontása",
-          "status": "todo",
+          "status": "draft",
           "scope": "Factoring by common factor (ax + bx), grouping (ax + ay + bx + by), difference of squares, perfect-square trinomials; applications: solving ax² + bx = 0 and x² − c² = 0 (product is zero), simplifying numeric computations (e.g. 57² − 43²). Incomplete quadratic trinomials are enrichment only — exclude. Exercises: MC factored forms, enter solutions of equations (integer/fraction), numeric shortcuts."
         }
       ]
