@@ -128,7 +128,7 @@
           "id": "g5-termeszetes-szamok-2-02",
           "file": "02-oszthatosagi-szabalyok",
           "title": "Oszthatóság meghatározott számokkal",
-          "status": "todo",
+          "status": "done",
           "scope": "Divisibility rules for 10, 100, 1000 (decimal units), 2 and 5, 4 and 25, 3 and 9 (digit sum); links between rules (divisible by 10 ⇒ by 2 and 5; by 9 ⇒ by 3, not conversely); missing-digit tasks. Exercises: T/F, MC 'which number is divisible by …', integer input for the missing digit (smallest / all possible / count), remainder by 3 or 9 via digit sum at level 3. Rules discovered from examples; emphasis on application."
         },
         {

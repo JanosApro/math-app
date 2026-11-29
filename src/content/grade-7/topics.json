@@ -121,56 +121,56 @@
           "id": "g7-algebrai-kifejezesek-01",
           "file": "01-hatvanyok",
           "title": "Hatványok – a hatványkitevő természetes szám",
-          "status": "todo",
+          "status": "done",
           "scope": "aⁿ with natural n (base, exponent), a¹ = a; powers of negative numbers and fractions (sign rule), (−2)⁴ vs −2⁴; rules aᵐ·aⁿ, aᵐ : aⁿ (m > n), (aᵐ)ⁿ, (ab)ⁿ, (a : b)ⁿ. Exercises: evaluate (numeric/fraction), give the resulting exponent (integer input), MC with typical mistakes (aᵐ·aⁿ = aᵐⁿ), T/F. Zero/negative exponents only for base 10 (next lesson)."
         },
         {
           "id": "g7-algebrai-kifejezesek-02",
           "file": "02-tiz-hatvanyai",
-          "title": "A tízes egység egész kitevőjű hatványa",
-          "status": "todo",
-          "scope": "10ⁿ for integer n: 10⁰ = 1, 10⁻ⁿ = 1/10ⁿ = 0,0…01; writing very large/small numbers as a·10ⁿ (1 ≤ a < 10) with physics examples; expanded decimal form as a sum of multiples of powers of ten; products/quotients of powers of ten. Exercises: convert decimal ↔ a·10ⁿ (exponent/decimal input), compare magnitudes (MC), T/F."
+          "title": "Egész kitevőjű hatványok",
+          "status": "done",
+          "scope": "Integer exponents for every base (teacher's request): a⁰ = 1, a⁻ⁿ = 1/aⁿ (a ≠ 0) with whole, negative, fraction ((a/b)⁻ⁿ = (b/a)ⁿ) and square-root bases (rationalised answers); the power rules with integer exponents; powers of ten and the normal form a·10ⁿ (1 ≤ a < 10), products and quotients of normal forms. Exercises: evaluate (fraction/root input), resulting exponent (integer, may be negative), MC typical mistakes (2⁻³ = −8), normal form fields a and n."
         },
         {
           "id": "g7-algebrai-kifejezesek-03",
           "file": "03-algebrai-kifejezesek",
           "title": "Algebrai egész kifejezések",
-          "status": "todo",
+          "status": "done",
           "scope": "Algebraic expressions with variables; integral (egész) expressions = no variable in a denominator; evaluating expressions for given values (incl. negatives and fractions); translating words/geometry (perimeter, area) into expressions; vocabulary monom/polinom. Exercises: numeric evaluation, MC match description to expression, T/F 'is it an integral expression'."
         },
         {
           "id": "g7-algebrai-kifejezesek-04",
           "file": "04-monomok",
           "title": "Műveletek monomokkal",
-          "status": "todo",
+          "status": "done",
           "scope": "Monomial: coefficient, variable part, degree; like monomials; adding/subtracting like monomials, multiplying and dividing monomials, power of a monomial. Engine has no free algebra input: use MC with typical-mistake distractors, or numeric input for the resulting coefficient/exponent; T/F 'are these like terms'."
         },
         {
           "id": "g7-algebrai-kifejezesek-05",
           "file": "05-polinomok",
           "title": "Műveletek polinomokkal",
-          "status": "todo",
+          "status": "done",
           "scope": "Polynomial, standard (rendezett) form: collecting like terms, ordering by degree, degree; addition and subtraction (sign change when removing brackets), monomial × polynomial, polynomial × polynomial ((a+b)(x+y) = ax+ay+bx+by); area models. Exercises: MC simplified form, numeric 'coefficient of x² after simplifying', evaluate after simplifying; L3 geometric word problems."
         },
         {
           "id": "g7-algebrai-kifejezesek-06",
           "file": "06-binom-negyzete",
           "title": "A binom négyzete",
-          "status": "todo",
+          "status": "done",
           "scope": "(a ± b)² = a² ± 2ab + b² with a square-area figure; expanding (2x − 3)²-type binomials; mental arithmetic (51², 99²); classic mistake (a + b)² = a² + b². Exercises: MC expansions, fill the missing term (numeric coefficient), T/F, quick computations (integer input)."
         },
         {
           "id": "g7-algebrai-kifejezesek-07",
           "file": "07-negyzetek-kulonbsege",
           "title": "Négyzetek különbsége",
-          "status": "todo",
+          "status": "done",
           "scope": "(a − b)(a + b) = a² − b² with an area (cut-and-move) figure; recognizing and applying it; mental arithmetic (49·51, 103·97). Exercises: MC products, integer input for computations, fill the missing term, T/F."
         },
         {
           "id": "g7-algebrai-kifejezesek-08",
           "file": "08-tenyezore-bontas",
           "title": "Polinomok tényezőre bontása",
-          "status": "todo",
+          "status": "done",
           "scope": "Factoring by common factor (ax + bx), grouping (ax + ay + bx + by), difference of squares, perfect-square trinomials; applications: solving ax² + bx = 0 and x² − c² = 0 (product is zero), simplifying numeric computations (e.g. 57² − 43²). Incomplete quadratic trinomials are enrichment only — exclude. Exercises: MC factored forms, enter solutions of equations (integer/fraction), numeric shortcuts."
         }
       ]

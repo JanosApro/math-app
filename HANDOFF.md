@@ -85,6 +85,22 @@ until a Supabase project is configured; the math app works unchanged without it.
 - **Checks:** `npm run test:social`, `npm run check`, `npm run build`; `supabase test db` for the
   SQL/RLS tests (needs a local Supabase stack).
 
+## Second-semester lessons — 2026-11-29 (Claude Code)
+16 lessons, approved by the teacher and set to `done` (2026-11-29), each with 0 errors / 0 warnings and the
+`npm run samples` math checked by hand:
+- grade 5: `g5-termeszetes-szamok-2-02` divisibility rules by 2, 3, 4, 5, 6, 8, 9 (the teacher
+  wanted only this one from that topic);
+- grade 7: `g7-algebrai-kifejezesek-01…08`. Lesson 02 is now **"Egész kitevőjű hatványok"**
+  (zero and negative exponents for integer, fraction and √ bases, plus powers of 10 and normal form);
+  03–08 cover expressions, monomials, polynomials, binomial square, difference of squares and factoring;
+- grade 8: `g8-egyenletek-egyenlotlensegek-01…04` (equations, word problems, inequalities with
+  interval notation `(-\infty,\ b]` and number-line rays, applications) and `g8-hasab-01…03`
+  (concepts and nets, surface area, volume).
+
+Shared helper: `src/content/shared/poly.ts` (polynomial arithmetic and TeX formatting for the g7
+algebra lessons). One small engine change: `src/dev/validate.ts` accepts `±Infinity` as an
+`intervals[i].from/to` value of a number line (a ray); every other non-finite number still fails.
+
 ## Bug reports ("Hiba jelzése") — 2026-11-01
 A ⚑ button in the lesson / mini test / daily top bar and a **Hibát találtam** link in settings.
 The report (kind + a few words + the question on screen with lesson, generator, level and seed)

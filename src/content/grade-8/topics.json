@@ -79,28 +79,28 @@
           "id": "g8-egyenletek-egyenlotlensegek-01",
           "file": "01-linearis-egyenletek",
           "title": "Egyismeretlenes lineáris egyenletek",
-          "status": "todo",
+          "status": "done",
           "scope": "Heavy lesson (book sections: equivalent expressions; equalities and identities; equations in one unknown, equivalent equations and the 4 equivalent transformations; linear expression and the linear equation; solving, incl. equations reducible to linear). Must cover: checking a solution, transformations written as '/ −3' steps, ax = b cases (one solution / none / every real number), brackets, numeric denominators, equations where squares cancel (binomial square, difference of squares), |x − a| = b, product or quotient = 0; no parameters. Exercises: solve (integer/fraction input), MC number of solutions, MC 'which transformation was used', T/F identity. L1 one or two steps, L2 brackets and fractions, L3 reducible types."
         },
         {
           "id": "g8-egyenletek-egyenlotlensegek-02",
           "file": "02-egyenletek-alkalmazasa",
           "title": "Egyismeretlenes elsőfokú (lineáris) egyenletek alkalmazása",
-          "status": "todo",
+          "status": "done",
           "scope": "Word problems solved with a linear equation: numbers and consecutive integers, ages, prices and percentages, geometry (perimeter, angles of triangles/polygons), motion (s = v·t), joint work, mixtures, rearranging physics formulas; always check the answer in the text. Exercises: numeric answers with units, MC 'which equation models the text', ordering solution steps. L1 one relation, L2 two related quantities, L3 motion/work/mixture."
         },
         {
           "id": "g8-egyenletek-egyenlotlensegek-03",
           "file": "03-linearis-egyenlotlensegek",
           "title": "Egyismeretlenes lineáris egyenlőtlenségek",
-          "status": "todo",
+          "status": "done",
           "scope": "Linear inequalities in one unknown: equivalent transformations, the sign flips when multiplying or dividing by a negative number, solution set on a number line and in set notation, special cases (no solution / all reals), smallest or largest integer solution, natural-number solutions; brackets and fractions; L3: simple |x| < a. Exercises: solve and enter the boundary plus direction, MC matching a number-line figure, count natural solutions, T/F 'is 3 a solution'."
         },
         {
           "id": "g8-egyenletek-egyenlotlensegek-04",
           "file": "04-egyenlotlensegek-alkalmazasa",
           "title": "Egyismeretlenes lineáris egyenlőtlenségek alkalmazása",
-          "status": "todo",
+          "status": "done",
           "scope": "Word problems leading to linear inequalities: 'at least / at most / more than', budgets, comparing two tariffs (when is offer A cheaper), triangle inequality and other geometric conditions, required test score for an average; interpret the solution set in context (often integers only). Exercises: smallest/largest valid integer, MC 'which inequality models the text'. L1 direct, L2 two tariffs, L3 two conditions combined."
         }
       ]
@@ -116,21 +116,21 @@
           "id": "g8-hasab-01",
           "file": "01-hasab-fogalma",
           "title": "A hasáb fogalma, elemei és fajtái",
-          "status": "todo",
+          "status": "done",
           "scope": "Heavy lesson (book sections: concept and elements; number of faces/vertices/edges; right and oblique prism; height; equal-edged prism; regular prism; space diagonal and diagonal section of right prisms: regular 4-sided, cube, regular 6-sided; nets of regular 3-, 4-, 6-sided prisms). An n-sided prism has n + 2 faces, 2n vertices, 3n edges; cube diagonals a√2, a√3; cuboid and regular-prism diagonals via Pythagoras; diagonal-section area; recognizing nets. Exercises: counting (integer), MC classification with prism figures, space diagonal or diagonal-section area (a√b answers), MC on nets."
         },
         {
           "id": "g8-hasab-02",
           "file": "02-hasab-felszine",
           "title": "Az egyenes hasáb felszíne",
-          "status": "todo",
+          "status": "done",
           "scope": "Surface area of a right prism = 2·base area + lateral surface, lateral surface = base perimeter × height; required bodies: right triangular (right-angled and equilateral base, a²√3/4), right quadrilateral (square, rectangle, rhombus) and regular hexagonal prism (6 · a²√3/4). Exercises: compute from given elements (L1–L2), missing element via Pythagoras or a diagonal first (L3, root answers), reverse (height from surface area), real-life (paint, packaging); labeled prism figure that follows the numbers."
         },
         {
           "id": "g8-hasab-03",
           "file": "03-hasab-terfogata",
           "title": "Az egyenes hasáb térfogata",
-          "status": "todo",
+          "status": "done",
           "scope": "Volume of a right prism = base area × height, linked to the cuboid formula; same required bodies as the surface-area lesson. Exercises: compute volume, height or base edge from volume, capacity in liters, comparing volumes, elements from a space diagonal or diagonal section first (L3), word problems (pool, tent, tank)."
         }
       ]
