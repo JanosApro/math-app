@@ -149,7 +149,7 @@
           "id": "g7-algebrai-kifejezesek-05",
           "file": "05-polinomok",
           "title": "Műveletek polinomokkal",
-          "status": "todo",
+          "status": "draft",
           "scope": "Polynomial, standard (rendezett) form: collecting like terms, ordering by degree, degree; addition and subtraction (sign change when removing brackets), monomial × polynomial, polynomial × polynomial ((a+b)(x+y) = ax+ay+bx+by); area models. Exercises: MC simplified form, numeric 'coefficient of x² after simplifying', evaluate after simplifying; L3 geometric word problems."
         },
         {
