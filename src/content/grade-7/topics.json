@@ -142,7 +142,7 @@
           "id": "g7-algebrai-kifejezesek-04",
           "file": "04-monomok",
           "title": "Műveletek monomokkal",
-          "status": "todo",
+          "status": "draft",
           "scope": "Monomial: coefficient, variable part, degree; like monomials; adding/subtracting like monomials, multiplying and dividing monomials, power of a monomial. Engine has no free algebra input: use MC with typical-mistake distractors, or numeric input for the resulting coefficient/exponent; T/F 'are these like terms'."
         },
         {
