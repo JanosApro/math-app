@@ -130,10 +130,13 @@ function addFigure(issues: ValidationIssue[], where: string, fig: unknown, label
 
 const MAX_SCAN_DEPTH = 12;
 
+/** ±Infinity is the documented way to draw a ray on a number line (intervals[i].from / .to). */
+const RAY_END = /\.intervals\[\d+\]\.(from|to)$/;
+
 function scanBadValues(value: unknown, path: string, out: string[], depth: number): void {
   if (depth > MAX_SCAN_DEPTH) return;
   if (typeof value === 'number') {
-    if (!Number.isFinite(value)) out.push(`${path} is ${value}`);
+    if (!Number.isFinite(value) && !(RAY_END.test(path) && Math.abs(value) === Infinity)) out.push(`${path} is ${value}`);
   } else if (Array.isArray(value)) {
     value.forEach((x, i) => {
       if (x === undefined) out.push(`${path}[${i}] is undefined`);
