@@ -123,7 +123,7 @@
           "id": "g8-hasab-02",
           "file": "02-hasab-felszine",
           "title": "Az egyenes hasáb felszíne",
-          "status": "todo",
+          "status": "draft",
           "scope": "Surface area of a right prism = 2·base area + lateral surface, lateral surface = base perimeter × height; required bodies: right triangular (right-angled and equilateral base, a²√3/4), right quadrilateral (square, rectangle, rhombus) and regular hexagonal prism (6 · a²√3/4). Exercises: compute from given elements (L1–L2), missing element via Pythagoras or a diagonal first (L3, root answers), reverse (height from surface area), real-life (paint, packaging); labeled prism figure that follows the numbers."
         },
         {
