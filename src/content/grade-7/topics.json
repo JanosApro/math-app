@@ -121,7 +121,7 @@
           "id": "g7-algebrai-kifejezesek-01",
           "file": "01-hatvanyok",
           "title": "Hatványok – a hatványkitevő természetes szám",
-          "status": "todo",
+          "status": "draft",
           "scope": "aⁿ with natural n (base, exponent), a¹ = a; powers of negative numbers and fractions (sign rule), (−2)⁴ vs −2⁴; rules aᵐ·aⁿ, aᵐ : aⁿ (m > n), (aᵐ)ⁿ, (ab)ⁿ, (a : b)ⁿ. Exercises: evaluate (numeric/fraction), give the resulting exponent (integer input), MC with typical mistakes (aᵐ·aⁿ = aᵐⁿ), T/F. Zero/negative exponents only for base 10 (next lesson)."
         },
         {
