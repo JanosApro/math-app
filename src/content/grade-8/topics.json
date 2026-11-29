@@ -79,7 +79,7 @@
           "id": "g8-egyenletek-egyenlotlensegek-01",
           "file": "01-linearis-egyenletek",
           "title": "Egyismeretlenes lineáris egyenletek",
-          "status": "todo",
+          "status": "draft",
           "scope": "Heavy lesson (book sections: equivalent expressions; equalities and identities; equations in one unknown, equivalent equations and the 4 equivalent transformations; linear expression and the linear equation; solving, incl. equations reducible to linear). Must cover: checking a solution, transformations written as '/ −3' steps, ax = b cases (one solution / none / every real number), brackets, numeric denominators, equations where squares cancel (binomial square, difference of squares), |x − a| = b, product or quotient = 0; no parameters. Exercises: solve (integer/fraction input), MC number of solutions, MC 'which transformation was used', T/F identity. L1 one or two steps, L2 brackets and fractions, L3 reducible types."
         },
         {
