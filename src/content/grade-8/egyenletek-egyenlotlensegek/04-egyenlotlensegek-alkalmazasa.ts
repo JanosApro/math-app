@@ -120,7 +120,7 @@ const tariff: GeneratorDef = {
       const x = Math.floor(bound) + 1; // B cheaper strictly: x > bound
       if (x > 200) continue;
       return {
-        prompt: tex`${ctx.what}. „A”: $${a1}$ dinár ${ctx.base} + ${ctx.per} $${k1}$ dinár. „B”: $${a2}$ dinár ${ctx.base} + ${ctx.per} $${k2}$ dinár. Legalább hány ${ctx.unit} esetén olcsóbb a „B”?`,
+        prompt: tex`${ctx.what}. „A”: $${a1}$ dinár ${ctx.base} + $${k1}$ dinár/${ctx.unit}. „B”: $${a2}$ dinár ${ctx.base} + $${k2}$ dinár/${ctx.unit}. Legalább hány ${ctx.unit} esetén olcsóbb a „B”?`,
         answer: { type: 'number', value: x, unit: ctx.unit },
         inputLabel: '$x =$',
         hint: 'Írd fel mindkét költséget $x$-szel, és nézd meg, mikor kisebb a „B”: $B < A$.',
