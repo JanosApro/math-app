@@ -1,5 +1,5 @@
 /**
- * 7. osztály › Algebrai egész kifejezések › 2. Egész kitevőjű hatványok
+ * 7. osztály › Polinomok › 2. Egész kitevőjű hatványok
  *
  * a⁰ = 1 and a⁻ⁿ = 1/aⁿ (a ≠ 0) for every kind of base: whole, negative, fraction and square
  * root (the teacher's wish; the book's lesson only does base 10); the rules with integer

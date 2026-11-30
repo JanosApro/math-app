@@ -1,5 +1,5 @@
 /**
- * 7. osztály › Algebrai egész kifejezések › 7. Négyzetek különbsége
+ * 7. osztály › Polinomok › 7. Négyzetek különbsége
  *
  * (a − b)(a + b) = a² − b² with the cut-and-move area figure; recognising and applying it;
  * the missing number; true/false; mental arithmetic (49 · 51, 103 · 97). The task letters avoid
@@ -193,11 +193,11 @@ export default defineSubtopic({
       ],
     },
     {
-      title: 'Együtthatóval, két betűvel',
+      title: 'Együtthatóval, két változóval',
       steps: [
         {
           type: 'example',
-          title: 'Együttható és két betű',
+          title: 'Együttható és két változó',
           problem: 'Végezd el! $(3x - 2y)(3x + 2y)$',
           steps: [{ text: '$a = 3x$, $b = 2y$' }, { text: '$(3x)^2 - (2y)^2$' }],
           answer: '$(3x - 2y)(3x + 2y) = 9x^2 - 4y^2$',

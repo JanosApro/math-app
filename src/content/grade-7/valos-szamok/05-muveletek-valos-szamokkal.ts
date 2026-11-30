@@ -288,7 +288,7 @@ const addRoots: GeneratorDef = {
     return {
       prompt: tex`Számítsd ki! $${texRoot(a, n)} ${op} ${texRoot(b, n)}$`,
       answer: rootAnswer(coef, n),
-      hint: 'Az egynemű tagokat úgy adjuk össze vagy vonjuk ki, mint az egyszerű betűs kifejezéseket: csak az együtthatók változnak.',
+      hint: 'Az egynemű tagokat úgy adjuk össze vagy vonjuk ki, mint az egynemű monomokat: csak az együtthatók változnak.',
       solution: [
         tex`Mindkét tagnak ugyanaz a gyöktényezője: $\sqrt{${num(n)}}$.`,
         tex`$${texRoot(a, n)} ${op} ${texRoot(b, n)} = (${num(a)} ${op} ${num(b)})\sqrt{${num(n)}}$`,

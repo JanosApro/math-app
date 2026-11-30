@@ -1,5 +1,5 @@
 /**
- * 7. osztály › Algebrai egész kifejezések › 5. Műveletek polinomokkal
+ * 7. osztály › Polinomok › 5. Műveletek polinomokkal
  *
  * Polynomial, binom (two terms), trinom (three terms); the ordered form (rendezett alak:
  * collecting like terms, decreasing powers) and the degree; addition and subtraction (the signs

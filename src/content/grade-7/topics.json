@@ -113,7 +113,7 @@
     {
       "id": "g7-algebrai-kifejezesek",
       "folder": "algebrai-kifejezesek",
-      "title": "Algebrai egész kifejezések",
+      "title": "Polinomok (algebrai egész kifejezések)",
       "color": "#009895",
       "icon": "algebra",
       "subtopics": [
@@ -134,9 +134,9 @@
         {
           "id": "g7-algebrai-kifejezesek-03",
           "file": "03-algebrai-kifejezesek",
-          "title": "Algebrai egész kifejezések",
+          "title": "Algebrai kifejezések, polinomok",
           "status": "done",
-          "scope": "Algebraic expressions with variables; integral (egész) expressions = no variable in a denominator; evaluating expressions for given values (incl. negatives and fractions); translating words/geometry (perimeter, area) into expressions; vocabulary monom/polinom. Exercises: numeric evaluation, MC match description to expression, T/F 'is it an integral expression'."
+          "scope": "Algebraic expressions with variables; polynomials (algebrai egész kifejezések) = no variable in a denominator, the word 'polinom' comes first (teacher's request); evaluating expressions for given values (incl. negatives and fractions); translating words/geometry (perimeter, area) into expressions; vocabulary monom/polinom. Exercises: numeric evaluation, MC match description to expression, T/F 'is it a polynomial'."
         },
         {
           "id": "g7-algebrai-kifejezesek-04",

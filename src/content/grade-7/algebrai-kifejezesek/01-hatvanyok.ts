@@ -1,5 +1,5 @@
 /**
- * 7. osztály › Algebrai egész kifejezések › 1. Hatványok – a hatványkitevő természetes szám
+ * 7. osztály › Polinomok › 1. Hatványok – a hatványkitevő természetes szám
  *
  * aⁿ with natural n (alap, kitevő), a¹ = a; the base may be negative, a fraction or a square
  * root (the teacher's wish: (−2)⁵, (−2/3)⁴, (√3)⁵); the sign rule and the (−2)⁴ vs −2⁴ trap;
@@ -260,7 +260,7 @@ const mistake: GeneratorDef = {
 /** (ab)ⁿ, (a : b)ⁿ and the rules with letters: give the simplified power (expression input). */
 const letters: GeneratorDef = {
   id: 'letters',
-  title: 'Hatványok betűkkel',
+  title: 'Hatványok változókkal',
   levels: [2, 3],
   generate(rng, level): Question {
     const [x, y] = rng.sample(['a', 'b', 'x', 'y'], 2).sort();
@@ -306,7 +306,7 @@ const letters: GeneratorDef = {
       prompt: tex`Végezd el a hatványozást! $\left(${inner}\right)^{${n}}$`,
       answer: { type: 'expression', value },
       inputLabel: '$=$',
-      hint: 'Szorzatot tényezőnként hatványozunk: a számot is, és mindkét betű hatványát is.',
+      hint: 'Szorzatot tényezőnként hatványozunk: a számot is, és mindkét változó hatványát is.',
       solution: [
         tex`$\left(${inner}\right)^{${n}} = ${c < 0 ? `(${num(c)})` : num(c)}^{${n}} \cdot \left(${xs(p)}\right)^{${n}} \cdot \left(${ys(q)}\right)^{${n}}$`,
         tex`$= ${num(coef)} \cdot ${x}^{${p * n}} \cdot ${y}^{${q * n}}$`,
@@ -429,7 +429,7 @@ export default defineSubtopic({
         },
         {
           type: 'example',
-          title: 'Betűs kifejezés hatványa',
+          title: 'Monom hatványa',
           problem: 'Végezd el! $(-2x^3y)^2$',
           steps: [{ text: '$(-2)^2 \\cdot (x^3)^2 \\cdot y^2$' }, { text: '$= 4 \\cdot x^6 \\cdot y^2$' }],
           answer: '$(-2x^3y)^2 = 4x^6y^2$',
