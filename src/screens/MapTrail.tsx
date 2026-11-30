@@ -126,14 +126,24 @@ export function MapTrail({ nodes, chapterDone, onOpen }: { nodes: TrailNode[]; c
         const r = d.getBoundingClientRect();
         return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top, done: d.dataset.done === '1' };
       });
+      // One smooth curve through every node (Catmull-Rom → cubic Bézier): the direction never
+      // jumps at a node, so the road looks continuous. The tangents are stretched vertically
+      // (KY) and shortened horizontally (KX): the road leaves each node steeply downwards and
+      // swings across in between, so every bend is a clearly visible S-curve (and it stays
+      // away from the titles beside the nodes).
+      const KX = 0.8 / 6;
+      const KY = 2.1 / 6;
       let done = '';
       let rest = '';
       const f = (v: number) => v.toFixed(1);
       for (let i = 0; i + 1 < pts.length; i++) {
+        const p0 = pts[i - 1] ?? pts[i];
         const a = pts[i];
         const b = pts[i + 1];
-        const dy = (b.y - a.y) * 0.6;
-        const seg = `M${f(a.x)} ${f(a.y)}C${f(a.x)} ${f(a.y + dy)} ${f(b.x)} ${f(b.y - dy)} ${f(b.x)} ${f(b.y)}`;
+        const p3 = pts[i + 2] ?? b;
+        const c1 = { x: a.x + (b.x - p0.x) * KX, y: a.y + (b.y - p0.y) * KY };
+        const c2 = { x: b.x - (p3.x - a.x) * KX, y: b.y - (p3.y - a.y) * KY };
+        const seg = `M${f(a.x)} ${f(a.y)}C${f(c1.x)} ${f(c1.y)} ${f(c2.x)} ${f(c2.y)} ${f(b.x)} ${f(b.y)}`;
         if (a.done) done += seg;
         else rest += seg;
       }
