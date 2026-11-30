@@ -1,5 +1,5 @@
 /**
- * 7. osztály › Algebrai egész kifejezések › 8. Polinomok tényezőre bontása
+ * 7. osztály › Polinomok › 8. Polinomok tényezőre bontása
  *
  * Taking out the common factor (ax + bx), grouping (ax + ay + bx + by), difference of squares,
  * perfect-square trinomials; applications: ax² + bx = 0 and x² − c² = 0 (a product is zero),
@@ -71,7 +71,7 @@ const commonFactor: GeneratorDef = {
       return {
         prompt: tex`Melyik a **teljes** kiemelés (a legnagyobb közös tényezővel)?\n\n$${polyTex(expanded)}$`,
         answer: choice(rng, `$${termTex(factor)}${parenTex(inner)}$`, [`$${wrong1}$`, `$${wrong2}$`, `$${wrong3}$`]),
-        hint: 'A legnagyobb közös tényezőben a számok legnagyobb közös osztója és a betű legkisebb kitevős hatványa van.',
+        hint: 'A legnagyobb közös tényezőben a számok legnagyobb közös osztója és a változó legkisebb kitevős hatványa van.',
         solution: [tex`Közös tényező: $${termTex(factor)}$`, tex`$${polyTex(expanded)} = ${termTex(factor)}${parenTex(inner)}$`, 'A többi válasznál a zárójelben még maradt közös tényező, vagy rossz az előjel.'],
       };
     }
@@ -79,7 +79,7 @@ const commonFactor: GeneratorDef = {
       prompt: tex`Emeld ki a legnagyobb közös tényezőt!\n\n$${polyTex(expanded)}$`,
       answer: { type: 'expression', value: answerStr, form: 'factored' },
       inputLabel: '$=$',
-      hint: tex`Keresd meg az együtthatók legnagyobb közös osztóját${e ? ' és a betű legkisebb kitevőjét' : ''}!`,
+      hint: tex`Keresd meg az együtthatók legnagyobb közös osztóját${e ? ' és a változó legkisebb kitevőjét' : ''}!`,
       solution: [
         tex`Közös tényező: $${termTex(factor)}$`,
         tex`Minden tagot elosztunk vele: $${expanded.map((t, i) => `${termTex(t)} : ${termTex(factor)} = ${termTex(inner[i])}`).join(', \\ ')}$`,
@@ -317,7 +317,7 @@ export default defineSubtopic({
           question: {
             prompt: 'Mi a $10x^2 + 15x$ legnagyobb közös tényezője?',
             answer: textChoice('$5x$', ['$5$', '$x$', '$10x$']),
-            hint: 'A számok legnagyobb közös osztója és a betű legkisebb kitevős hatványa.',
+            hint: 'A számok legnagyobb közös osztója és a változó legkisebb kitevős hatványa.',
             solution: ['$(10; 15) = 5$, és mindkét tagban van $x$.', 'Tehát $5x$: $10x^2 + 15x = 5x(2x + 3)$.'],
           },
         },

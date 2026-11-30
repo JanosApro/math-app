@@ -1,5 +1,5 @@
 /**
- * 7. osztály › Algebrai egész kifejezések › 3. Algebrai egész kifejezések
+ * 7. osztály › Polinomok › 3. Algebrai kifejezések, polinomok
  *
  * Expressions with letters; integral (egész) expressions = no letter in a denominator (and no
  * negative exponent of a letter); the value of an expression for given values (negatives,
@@ -94,16 +94,16 @@ const evaluate: GeneratorDef = {
       prompt: tex`Mennyi a kifejezés helyettesítési értéke, ha ${given}?\n\n$${polyTex(p)}$`,
       answer: D === 1 || N % D === 0 ? { type: 'number', value: N / D } : { type: 'fraction', num: N, den: D },
       inputLabel: '$=$',
-      hint: level === 1 ? 'Írd a betű helyére a számot, és végezd el a műveleteket!' : 'A negatív számot és a törtet zárójelbe téve helyettesítsd be! Előbb hatványozz, aztán szorozz, végül adj össze.',
+      hint: level === 1 ? 'Írd a változó helyére a számot, és végezd el a műveleteket!' : 'A negatív számot és a törtet zárójelbe téve helyettesítsd be! Előbb hatványozz, aztán szorozz, végül adj össze.',
       solution: [tex`$${parts.join('')}$`, tex`$= ${valueText}$`, tex`A helyettesítési érték **$${valueText}$**.`],
     };
   },
 };
 
-/** True/false: is it an integral (egész) expression? */
+/** True/false: is it a polynomial (algebrai egész kifejezés)? */
 const integral: GeneratorDef = {
   id: 'integral',
-  title: 'Egész kifejezés-e?',
+  title: 'Polinom-e?',
   levels: [1],
   generate(rng): Question {
     const x = rng.pick(['x', 'a', 'y', 'b']);
@@ -111,19 +111,19 @@ const integral: GeneratorDef = {
     const b = rng.int(2, 9);
     const forms: { e: string; ok: boolean; why: string }[] = [
       { e: `\\frac{${x} + ${a}}{${b}}`, ok: true, why: `Csak számmal osztunk: $\\frac{${x} + ${a}}{${b}} = \\frac{1}{${b}}${x} + \\frac{${a}}{${b}}$.` },
-      { e: `\\frac{${b}}{${x} + ${a}}`, ok: false, why: 'A nevezőben betű van.' },
-      { e: `${a}${x}^2 - \\frac{${x}}{${b}}`, ok: true, why: `A $\\frac{${x}}{${b}}$ csak számmal való osztás, a nevezőben nincs betű.` },
-      { e: `\\frac{${a}}{${x}} + ${x}`, ok: false, why: `A $\\frac{${a}}{${x}}$ tagban betűvel osztunk.` },
-      { e: `\\sqrt{${a === 4 || a === 9 ? 2 : a}} \\cdot ${x} + ${b}`, ok: true, why: 'A gyök csak a szám együtthatóban van, a betű nincs a nevezőben.' },
-      { e: `${x}^{-1} + ${a}`, ok: false, why: `$${x}^{-1} = \\frac{1}{${x}}$, így a betű a nevezőbe kerül.` },
-      { e: `${a}(${x} - ${b})^2`, ok: true, why: 'Csak összeadás, kivonás, szorzás és hatványozás szerepel benne.' },
-      { e: `\\frac{${x}^2 - ${a}}{${x}}`, ok: false, why: 'A nevezőben betű van.' },
+      { e: `\\frac{${b}}{${x} + ${a}}`, ok: false, why: 'A nevezőben változó van.' },
+      { e: `${a}${x}^2 - \\frac{${x}}{${b}}`, ok: true, why: `A $\\frac{${x}}{${b}}$ csak számmal való osztás, a nevezőben nincs változó.` },
+      { e: `\\frac{${a}}{${x}} + ${x}`, ok: false, why: `A $\\frac{${a}}{${x}}$ tagban változóval osztunk.` },
+      { e: `\\sqrt{${a === 4 || a === 9 ? 2 : a}} \\cdot ${x} + ${b}`, ok: true, why: 'A gyök csak az együtthatóban van, a változó nincs a nevezőben.' },
+      { e: `${x}^{-1} + ${a}`, ok: false, why: `$${x}^{-1} = \\frac{1}{${x}}$, így a változó a nevezőbe kerül.` },
+      { e: `${a}(${x} - ${b})^2`, ok: true, why: 'Csak összeadás, kivonás, szorzás és hatványozás szerepel benne, a nevezőben nincs változó.' },
+      { e: `\\frac{${x}^2 - ${a}}{${x}}`, ok: false, why: 'A nevezőben változó van.' },
     ];
     const f = rng.pick(forms);
     return {
-      prompt: tex`Igaz vagy hamis?\n\n**A következő kifejezés egész kifejezés: $${f.e}$**`,
+      prompt: tex`Igaz vagy hamis?\n\n**A következő kifejezés polinom (algebrai egész kifejezés): $${f.e}$**`,
       answer: { type: 'truefalse', value: f.ok },
-      hint: 'Egész kifejezésben nincs betű a nevezőben (és nincs negatív kitevőjű betű).',
+      hint: 'A polinomban nincs változó a nevezőben (és nincs negatív kitevőjű változó).',
       solution: [f.why, `Az állítás **${f.ok ? 'igaz' : 'hamis'}**.`],
     };
   },
@@ -144,10 +144,10 @@ const vocab: GeneratorDef = {
     if (level === 1) {
       const mono = rng.pick(monos.slice(0, 4));
       return {
-        prompt: 'Melyik kifejezés **monom** (egytagú kifejezés)?',
+        prompt: 'Melyik kifejezés **monom** (egytagú polinom)?',
         answer: choice(rng, `$${mono}$`, rng.sample(polys, 3).map((p) => `$${p}$`)),
-        hint: 'A monom számok és betűk szorzata (hatványa) — nincs benne összeadás vagy kivonás.',
-        solution: [tex`$${mono}$ egyetlen tag: számok és betűk szorzata, ezért monom.`, 'A többiben összeadás vagy kivonás van, azok polinomok.'],
+        hint: 'A monom számok és változók szorzata (hatványa) — nincs benne összeadás vagy kivonás.',
+        solution: [tex`$${mono}$ egyetlen tag: számok és változók szorzata, ezért monom.`, 'A többiben összeadás vagy kivonás van, azok többtagú polinomok.'],
       };
     }
     // level 2: which one is NOT a monomial (trap: the fraction with a number denominator IS a monomial)
@@ -156,7 +156,7 @@ const vocab: GeneratorDef = {
       prompt: 'Melyik kifejezés **nem** monom?',
       answer: choice(rng, `$${notMono}$`, rng.sample(monos, 3).map((m) => `$${m}$`)),
       hint: 'Számmal osztani szabad: $\\frac{x}{2} = \\frac{1}{2}x$ is monom. Egy szám egyedül is monom.',
-      solution: [tex`$${notMono}$ több tagból áll (összeadás vagy kivonás van benne), ezért polinom, nem monom.`],
+      solution: [tex`$${notMono}$ több tagból áll (összeadás vagy kivonás van benne), ezért többtagú polinom, nem monom.`],
     };
   },
 };
@@ -270,18 +270,18 @@ const geometry: GeneratorDef = {
 export default defineSubtopic({
   id: 'g7-algebrai-kifejezesek-03',
   goals: [
-    'szöveget és geometriai mennyiségeket betűs kifejezéssel felírni,',
+    'szöveget és geometriai mennyiségeket algebrai kifejezéssel felírni,',
     'kiszámítani egy kifejezés helyettesítési értékét — negatív és tört számokra is,',
-    'felismerni az egész kifejezéseket, a monomokat és a polinomokat.',
+    'felismerni a polinomokat (algebrai egész kifejezéseket) és a monomokat.',
   ],
   parts: [
     {
-      title: 'Betűs kifejezések',
+      title: 'Algebrai kifejezések',
       steps: [
         {
           type: 'theory',
-          title: 'Betűk a számok helyén',
-          body: 'A betű (változó) egy tetszőleges számot jelöl. Egy szám háromszorosánál $5$-tel nagyobb szám: $3x + 5$.',
+          title: 'Változók a számok helyén',
+          body: 'A változó (betűvel jelöljük) egy tetszőleges számot jelöl. Egy szám háromszorosánál $5$-tel nagyobb szám: $3x + 5$.',
           remember: '$3x$ jelentése: $3 \\cdot x$',
         },
         {
@@ -303,7 +303,7 @@ export default defineSubtopic({
         {
           type: 'theory',
           title: 'Behelyettesítés',
-          body: 'A betű helyére számot írunk, és elvégezzük a műveleteket. Negatív számot és törtet **zárójelben** írunk be.',
+          body: 'A változó helyére számot írunk, és elvégezzük a műveleteket. Negatív számot és törtet **zárójelben** írunk be.',
           remember: 'Sorrend: zárójel → hatvány → szorzás → összeadás',
         },
         {
@@ -318,12 +318,12 @@ export default defineSubtopic({
       ],
     },
     {
-      title: 'Egész kifejezés, monom, polinom',
+      title: 'Polinom és monom',
       steps: [
         {
           type: 'theory',
-          title: 'Egész kifejezés',
-          body: 'Az **egész kifejezésben** nincs betű a nevezőben. Ha egyetlen tagból áll (számok és betűk szorzata), **monom**; ha több monom összege, **polinom**.',
+          title: 'Polinom',
+          body: 'A **polinom** (algebrai egész kifejezés) monomok összege, a nevezőjében nincs változó. Az egytagú polinom a **monom**: számok és változók szorzata.',
           remember: 'monom: $-5x^2y$ · polinom: $3x^2 - x + 4$',
         },
         { type: 'practice', generator: 'integral', level: 1, count: 2 },

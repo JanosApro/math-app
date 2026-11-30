@@ -1,5 +1,5 @@
 /**
- * 7. osztály › Algebrai egész kifejezések › 6. A binom négyzete
+ * 7. osztály › Polinomok › 6. A binom négyzete
  *
  * (a ± b)² = a² ± 2ab + b² with the square-area figure; expanding (2x − 3)²-type binomials;
  * the classic mistake (a + b)² = a² + b²; the missing term; mental arithmetic (51², 99²).
@@ -248,7 +248,7 @@ export default defineSubtopic({
       ],
     },
     {
-      title: 'Együtthatóval, két betűvel',
+      title: 'Együtthatóval, két változóval',
       steps: [
         {
           type: 'example',

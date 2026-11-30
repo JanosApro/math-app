@@ -1,7 +1,7 @@
 /**
- * 7. osztály › Algebrai egész kifejezések › 4. Műveletek monomokkal
+ * 7. osztály › Polinomok › 4. Műveletek monomokkal
  *
- * Monomial: coefficient (együttható), letter part (betűs rész), degree (fokszám); like monomials
+ * Monomial: coefficient (együttható), variable part (változó rész), degree (fokszám); like monomials
  * (egynemű monomok); adding and subtracting like monomials; multiplying and dividing monomials;
  * the power of a monomial. Answers are typed polynomials (`expression`), the parts of a monomial
  * are numeric fields.
@@ -60,13 +60,13 @@ const partsGen: GeneratorDef = {
           { label: 'fokszám:', value: d },
         ],
       },
-      hint: 'Az együttható a betűk előtti szám (előjellel együtt). A fokszám a betűk kitevőinek összege.',
+      hint: 'Az együttható a változók előtti szám (előjellel együtt). A fokszám a változók kitevőinek összege.',
       solution: [
-        isConst ? tex`A $${num(t.c)}$ szám: az együtthatója önmaga, betű nincs benne.` : Math.abs(t.c) === 1 ? tex`Szám nincs kiírva, így az együttható $${num(t.c)}$.` : tex`Az együttható $${num(t.c)}$, a betűs rész $${letterPart(t)}$.`,
+        isConst ? tex`A $${num(t.c)}$ szám: az együtthatója önmaga, változó nincs benne.` : Math.abs(t.c) === 1 ? tex`Szám nincs kiírva, így az együttható $${num(t.c)}$.` : tex`Az együttható $${num(t.c)}$, a változó rész $${letterPart(t)}$.`,
         isConst
           ? 'A fokszáma $0$.'
           : Object.keys(t.v).length === 1
-            ? tex`Egy betű van benne, a fokszám a kitevője: $${d}$.`
+            ? tex`Egy változó van benne, a fokszám a kitevője: $${d}$.`
             : tex`A fokszám a kitevők összege: $${Object.values(t.v).join(' + ')} = ${d}$.`,
         tex`Együttható: **${num(t.c)}**, fokszám: **${d}**.`,
       ],
@@ -91,8 +91,8 @@ const like: GeneratorDef = {
       return {
         prompt: tex`Melyik monom egynemű a $${termTex(base)}$ monommal?`,
         answer: choice(rng, `$${termTex(right)}$`, wrongs.map((w) => `$${termTex(w)}$`)),
-        hint: 'Egyneműek a monomok, ha a betűs részük ugyanaz: ugyanazok a betűk, ugyanazokon a kitevőkön. Az együttható lehet más.',
-        solution: [tex`A betűs rész: $${letterPart(base)}$.`, tex`A $${termTex(right)}$ betűs része ugyanez, csak az együttható más, ezért **egynemű**.`],
+        hint: 'Egyneműek a monomok, ha a változó részük ugyanaz: ugyanazok a változók, ugyanazokon a kitevőkön. Az együttható lehet más.',
+        solution: [tex`A változó rész: $${letterPart(base)}$.`, tex`A $${termTex(right)}$ változó része ugyanez, csak az együttható más, ezért **egynemű**.`],
       };
     }
     const kind = rng.int(0, 3);
@@ -110,10 +110,10 @@ const like: GeneratorDef = {
     return {
       prompt: tex`Igaz vagy hamis?\n\n**A két monom egynemű: $${termTex(base)}$ és $${otherTex}$.**`,
       answer: { type: 'truefalse', value: ok },
-      hint: 'Hasonlítsd össze a betűket és a kitevőiket! A betűk sorrendje nem számít.',
+      hint: 'Hasonlítsd össze a változókat és a kitevőiket! A változók sorrendje nem számít.',
       solution: [
-        tex`A betűs részek: $${letterPart(base)}$ és $${letterPart(other)}$.`,
-        ok ? 'A betűs részek megegyeznek, ezért egyneműek.' : 'A betűs részek különböznek, ezért nem egyneműek.',
+        tex`A változó részek: $${letterPart(base)}$ és $${letterPart(other)}$.`,
+        ok ? 'A változó részek megegyeznek, ezért egyneműek.' : 'A változó részek különböznek, ezért nem egyneműek.',
         `Az állítás **${ok ? 'igaz' : 'hamis'}**.`,
       ],
     };
@@ -168,7 +168,7 @@ const addLike: GeneratorDef = {
       prompt: tex`Vond össze!\n\n$${shown}$`,
       answer: { type: 'expression', value: polyStr(result) },
       inputLabel: '$=$',
-      hint: 'Csak az egynemű tagokat lehet összevonni: az együtthatókat összeadjuk, a betűs rész marad.',
+      hint: 'Csak az egynemű tagokat lehet összevonni: az együtthatókat összeadjuk, a változó rész marad.',
       solution: [...groupLines, tex`Az eredmény **$${polyTex(result)}$**.`],
     };
   },
@@ -189,7 +189,7 @@ const multiply: GeneratorDef = {
         prompt: tex`Szorozd össze! $${factorTex(a)} \cdot ${factorTex(b)}$`,
         answer: { type: 'expression', value: polyStr(r) },
         inputLabel: '$=$',
-        hint: 'Az együtthatókat összeszorozzuk, az azonos betűk kitevőit összeadjuk.',
+        hint: 'Az együtthatókat összeszorozzuk, az azonos változók kitevőit összeadjuk.',
         solution: [tex`Együtthatók: $${num(a.c)} \cdot ${paren(b.c)} = ${num(a.c * b.c)}$`, tex`$${letterPart(a)} \cdot ${letterPart(b)} = ${x}^{${a.v[x] + b.v[x]}}$`, tex`Az eredmény **$${polyTex(r)}$**.`],
       };
     }
@@ -201,7 +201,7 @@ const multiply: GeneratorDef = {
         prompt: tex`Szorozd össze! $${factorTex(a)} \cdot ${factorTex(b)}$`,
         answer: { type: 'expression', value: polyStr(r) },
         inputLabel: '$=$',
-        hint: 'Az együtthatókat összeszorozzuk, betűnként összeadjuk a kitevőket.',
+        hint: 'Az együtthatókat összeszorozzuk, változónként összeadjuk a kitevőket.',
         solution: [
           tex`Együtthatók: $${num(a.c)} \cdot ${paren(b.c)} = ${num(a.c * b.c)}$`,
           [x, y].map((l) => tex`$${l}$: $${a.v[l] ?? 0} + ${b.v[l] ?? 0} = ${(a.v[l] ?? 0) + (b.v[l] ?? 0)}$`).join(', '),
@@ -221,7 +221,7 @@ const multiply: GeneratorDef = {
       prompt: tex`Végezd el! $${shown}$`,
       answer: { type: 'expression', value: polyStr(r) },
       inputLabel: '$=$',
-      hint: 'Monomot tényezőnként hatványozunk: az együtthatót is, és minden betű kitevőjét szorozzuk a hatványkitevővel.',
+      hint: 'Monomot tényezőnként hatványozunk: az együtthatót is, és minden változó kitevőjét szorozzuk a hatványkitevővel.',
       solution: [
         tex`$\left(${termTex(a)}\right)^{${n}} = ${c < 0 ? `(${num(c)})` : num(c)}^{${n}} \cdot ${x}^{${a.v[x] * n}}${y}^{${a.v[y] * n}} = ${polyTex(powered)}$`,
         ...(extra ? [tex`$${polyTex(powered)} \cdot ${factorTex(extra)} = ${polyTex(r)}$`] : []),
@@ -246,7 +246,7 @@ const divide: GeneratorDef = {
       prompt: tex`Végezd el az osztást! $${factorTex(dividend)} : ${factorTex(d)}$`,
       answer: { type: 'expression', value: polyStr([q]) },
       inputLabel: '$=$',
-      hint: 'Az együtthatókat elosztjuk, az azonos betűk kitevőit kivonjuk egymásból.',
+      hint: 'Az együtthatókat elosztjuk, az azonos változók kitevőit kivonjuk egymásból.',
       solution: [
         tex`Együtthatók: $${num(dividend.c)} : ${paren(d.c)} = ${num(q.c)}$`,
         letters.map((l) => tex`$${l}$: $${dividend.v[l] ?? 0} - ${d.v[l] ?? 0} = ${q.v[l] ?? 0}$`).join(', '),
@@ -274,7 +274,7 @@ export default defineSubtopic({
         {
           type: 'theory',
           title: 'Együttható és fokszám',
-          body: 'A $-7x^3y^2$ monomban $-7$ az **együttható**, $x^3y^2$ a **betűs rész**. A **fokszám** a kitevők összege: $3 + 2 = 5$.',
+          body: 'A $-7x^3y^2$ monomban $-7$ az **együttható**, $x^3y^2$ a **változó rész**. A **fokszám** a kitevők összege: $3 + 2 = 5$.',
           remember: '$x$ együtthatója $1$, $-x$ együtthatója $-1$',
         },
         {
@@ -296,8 +296,8 @@ export default defineSubtopic({
         {
           type: 'theory',
           title: 'Egynemű monomok',
-          body: 'Két monom **egynemű**, ha a betűs részük ugyanaz. Az $5x^2y$ és a $-3x^2y$ egynemű, de az $x^2y$ és az $xy^2$ nem!',
-          remember: 'egynemű = ugyanaz a betűs rész',
+          body: 'Két monom **egynemű**, ha a változó részük ugyanaz. Az $5x^2y$ és a $-3x^2y$ egynemű, de az $x^2y$ és az $xy^2$ nem!',
+          remember: 'egynemű = ugyanaz a változó rész',
         },
         { type: 'practice', generator: 'like', level: 1, count: 2 },
         { type: 'practice', generator: 'like', level: 2, count: 2 },
@@ -309,7 +309,7 @@ export default defineSubtopic({
         {
           type: 'theory',
           title: 'Összevonás',
-          body: 'Egynemű monomokat úgy adunk össze, hogy az együtthatóikat összeadjuk, a betűs rész nem változik.',
+          body: 'Egynemű monomokat úgy adunk össze, hogy az együtthatóikat összeadjuk, a változó rész nem változik.',
           remember: '$5x^2 - 8x^2 + x^2 = (5 - 8 + 1)x^2 = -2x^2$',
         },
         {
@@ -330,7 +330,7 @@ export default defineSubtopic({
         {
           type: 'theory',
           title: 'Szorzás és osztás',
-          body: 'Az együtthatókat összeszorozzuk (elosztjuk), az azonos betűk kitevőit összeadjuk (kivonjuk). Hatványozásnál minden tényezőt hatványozunk.',
+          body: 'Az együtthatókat összeszorozzuk (elosztjuk), az azonos változók kitevőit összeadjuk (kivonjuk). Hatványozásnál minden tényezőt hatványozunk.',
           remember: '$3x^2 \\cdot (-4x^3) = -12x^5$, $\\ 12x^5 : 4x^2 = 3x^3$',
         },
         { type: 'practice', generator: 'multiply', level: 1 },
