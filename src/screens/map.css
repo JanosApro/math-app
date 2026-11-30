@@ -256,20 +256,20 @@
   pointer-events: none;
   overflow: visible;
 }
+/* a solid, continuous road (MapTrail draws one smooth curve through the nodes) */
 .trail-path {
   fill: none;
   stroke-width: 8;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .trail-path-rest {
   stroke: color-mix(in srgb, var(--topic) 30%, var(--surface-3));
-  stroke-dasharray: 0.1 16;
-  stroke-width: 9;
+  stroke-width: 8;
 }
 .trail-path-done {
   stroke: var(--topic);
-  stroke-dasharray: 0.1 16;
-  stroke-width: 11;
+  stroke-width: 10;
 }
 .trail-list {
   position: relative;
